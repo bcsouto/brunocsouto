@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.2.4, 28/11/2026
+
+Achado em teste real no claude.ai, na tiragem de teste da 1.2.3.
+
+- `SKILL.md`: o claude.ai substitui `$0` e `$1` no texto da skill pelos argumentos com que ela foi chamada. Na busca alternativa do script, o `sh -c` com `$0  $1` virava `echo "Teste  técnico"` e não conferia o hash do arquivo encontrado. A busca passou a usar um laço `while read` com variável nomeada (`$f`), sem parâmetros posicionais.
+- Teste novo: a skill não pode conter `$0` a `$9`, `$@`, `$*` nem `$ARGUMENTS`.
+
 ## 1.2.3, 28/11/2026
 
 Correções de uma revisão de segurança; nenhuma mudança na leitura nem no baralho.
