@@ -64,9 +64,9 @@ O script `scripts/tiragem.py` faz o embaralhamento criptográfico, grava o regis
 ```bash
 umask 077
 W=$(mktemp -d "${TMPDIR:-/tmp}/coiote-mistico.XXXXXX") || exit 1
-H=6be13985b29680b7ab8aa23c46e4402bd8fb3308634aac41a00a842e0c06a1ea
+H=6e00d2e700a946e5df0344e177f20e2dcd66b776bcfa922a7675e9edf8aacbac
 S="${CLAUDE_SKILL_DIR:-}/scripts/tiragem.py"
-echo "$H  $S" | sha256sum -c --status 2>/dev/null || S=$(find "$HOME" /mnt /opt /home /root /srv /usr/local -xdev -maxdepth 12 -type f -path '*/consulta-oracular/scripts/tiragem.py' -exec sh -c 'echo "$0  $1" | sha256sum -c --status' "$H" {} \; -print -quit 2>/dev/null)
+echo "$H  $S" | sha256sum -c --status 2>/dev/null || S=$(find "$HOME" /mnt /opt /home /root /srv /usr/local -xdev -maxdepth 12 -type f -path '*/consulta-oracular/scripts/tiragem.py' 2>/dev/null | while read -r f; do echo "$H  $f" | sha256sum -c --status 2>/dev/null && { echo "$f"; break; }; done)
 [ -n "$S" ] || { echo "skill incompleta"; exit 1; }
 D=$(dirname "$(dirname "$S")")
 cp "$S" "$W/tiragem.py" && cp "$D/references/catalogo.json" "$W/catalogo.json"

@@ -35,6 +35,10 @@ class Integridade(unittest.TestCase):
         self.assertNotIn("find / ", texto)
         self.assertIn("mktemp -d", texto)
 
+    def test_skill_sem_parametros_posicionais(self):
+        texto = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"\$([0-9@*]|ARGUMENTS)", texto))
+
     def test_sem_variaveis_de_ambiente_que_trocam_dados(self):
         codigo = SCRIPT.read_text(encoding="utf-8")
         self.assertNotIn("COIOTE_DIR", codigo)
