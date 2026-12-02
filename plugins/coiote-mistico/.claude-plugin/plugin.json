@@ -1,7 +1,7 @@
 {
   "name": "coiote-mistico",
   "displayName": "Coiote Místico",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Consulta de tarô Rider-Waite-Smith com três perguntas, selo SHA-256 verificável antes da escolha e prompt de imagem da tiragem no padrão MidasFlow.",
   "author": {
     "name": "Bruno Corrêa Souto · in/brunocsouto",
@@ -17,5 +17,5 @@
     "oráculo",
     "midasflow"
   ],
-  "icon": "./assets/coiote-mistico.png"
+  "icon": "./.claude-plugin/icon.png"
 }

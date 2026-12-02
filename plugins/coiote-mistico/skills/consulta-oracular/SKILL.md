@@ -64,7 +64,7 @@ O script `scripts/tiragem.py` faz o embaralhamento criptográfico, grava o regis
 ```bash
 umask 077
 W=$(mktemp -d "${TMPDIR:-/tmp}/coiote-mistico.XXXXXX") || exit 1
-H=2af0a1d024293cbda30b9f6539e1d0507be2c01983b0595320d9cb4e6cc7d9f9
+H=42b5ff4395488736541ea1b36780fda96fabc4efff474b7543603f55913af342
 confere() { [ -f "$f" ] && python3 -I -c 'import hashlib, sys; sys.exit(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() != sys.argv[2])' "$f" "$H"; }
 D="${CLAUDE_SKILL_DIR}"
 S=""
