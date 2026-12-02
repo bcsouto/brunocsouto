@@ -1,6 +1,6 @@
 # Proveniência e avisos
 
-Autor: Bruno Corrêa Souto · /in/brunocsouto
+Autor: Bruno Corrêa Souto · in/brunocsouto
 
 Licença: MIT para o código e CC BY-NC-ND 4.0 para o restante (ver `LICENSE`).
 

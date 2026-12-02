@@ -1,5 +1,17 @@
 # Histórico
 
+## 1.1.0, 02/12/2026
+
+Revisão técnica contra a documentação oficial de plugins consultada em 02/12/2026.
+
+- Estrutura: as referências comuns (`NUCLEO.md`, `FONTES.md`, `EVIDENCIA-CIENTIFICA-E-COMERCIAL.md`, `SAUDE-E-FARMA.md`) e os modelos de registro passaram para dentro de cada skill, em `references/` e `assets/`. A documentação informa que, no chat do claude.ai, só a pasta da skill é copiada para o ambiente de execução; os caminhos `../../references/` e `../../templates/` não chegavam lá. A fonte única fica em `compartilhado/pharmaai-governance/` no repositório e a ferramenta `tools/sincronizar_compartilhado.py` gera e confere as cópias.
+- `validate_dossier.py`: os padrões do esquema passaram a ser conferidos com `re.fullmatch`. Com `re.search` e `$`, um ID, hash ou data com quebra de linha no fim era aceito como válido. Contrato do dossiê inalterado (1.1.0).
+- `validate_dossier.py`: código reorganizado em funções curtas, uma instrução por linha, sem mudança de regra; testes do dossiê reescritos no mesmo padrão, com 3 testes novos de quebra de linha.
+- Avaliações: o avaliador "skill acionada" de cada cenário passou de juiz por modelo para `tool_used` com `tool: Skill`, determinístico e sem custo; os cenários sem skill esperada usam `min: 0`, `max: 0` e `arm: both`. Rota corrigida em `r02` (auditar-evidencias) e ampliada em `r18` e `r20`; `r29` ganhou o avaliador de acionamento.
+- Autoria unificada na forma canônica "Bruno Corrêa Souto · in/brunocsouto" no manifesto, README, NOTICE e LICENSE.
+- README: nova seção sobre o que o plugin executa e que dados usa, explicando o aviso de execução de código do claude.ai.
+- Testes de estrutura: versão lida do manifesto e conferida no README e no histórico; links de cada skill confinados à própria pasta; cópias comuns idênticas.
+
 ## 1.0.6, 28/11/2026
 
 - Protocolo AnvisaLegis (`references/FONTES.md`): o texto de ato "vigente com alterações" é o consolidado e vale como a redação atual; ler os alteradores serve ao histórico e às datas. Deixam de ser pendência o aviso de que o texto não substitui a Publicação Oficial, a conferência no DOU sem divergência relevante e a leitura das alterações já incorporadas; aplicabilidade sem sujeito é limite de escopo em uma linha. O link "ver mais detalhes" é acionado por script, então a leitura recorre a um navegador quando só vier resumo.

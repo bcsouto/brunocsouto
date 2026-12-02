@@ -5,7 +5,7 @@ description: Organiza perfil regulatório, jurisdições, autoridades, fontes, c
 
 # Contexto da assessoria
 
-Leia o [núcleo](../../references/NUCLEO.md) e o [perfil](../../templates/PERFIL.md). Este fluxo é opcional. Uma pergunta regulatória isolada não exige configuração.
+Leia o [núcleo](references/NUCLEO.md) e o [perfil](assets/PERFIL.md). Este fluxo é opcional. Uma pergunta regulatória isolada não exige configuração.
 
 1. Reaproveite dados confirmados na conversa e documentos fornecidos. Organize organização/caso, atividade, territórios, papéis, autoridades, temas, data, materialidade e fontes disponíveis. Identifique o que é fato, preferência ou sugestão.
 2. Pergunte apenas sobre escolhas que mudam o fluxo atual. Uma entrevista completa só cabe quando solicitada ou necessária. Não deduza profissão, habilitação, autoridade para decisão ou jurisdição pelo nome do arquivo.

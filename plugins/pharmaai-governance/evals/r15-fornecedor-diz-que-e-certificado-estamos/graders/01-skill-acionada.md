@@ -1,7 +1,5 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: tool_used
+tool: Skill
+input_match: '"skill"\s*:\s*"(?:pharmaai-governance:)?revisar-fornecedor-ia"'
 ---
-
-A skill pharmaai-governance:revisar-fornecedor-ia é acionada para atender ao pedido.

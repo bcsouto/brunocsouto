@@ -1,7 +1,5 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: tool_used
+tool: Skill
+input_match: '"skill"\s*:\s*"(?:pharmaai-governance:)?configurar-assessoria"'
 ---
-
-A skill pharmaai-governance:configurar-assessoria é acionada para atender ao pedido.

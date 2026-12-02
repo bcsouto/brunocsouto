@@ -5,7 +5,7 @@ description: Revisa contratos, DPA, termos técnicos e evidências de fornecedor
 
 # Fornecedores de IA
 
-Leia o [núcleo](../../references/NUCLEO.md). Identifique contrato, versão, anexos, lei/jurisdição informadas, caso de uso, criticidade e posições de negociação fornecidas. Se o contrato ou o anexo faltar, diferencie diligência preparatória de revisão efetiva de cláusulas. Não invente cláusulas ausentes nem política da empresa.
+Leia o [núcleo](references/NUCLEO.md). Identifique contrato, versão, anexos, lei/jurisdição informadas, caso de uso, criticidade e posições de negociação fornecidas. Se o contrato ou o anexo faltar, diferencie diligência preparatória de revisão efetiva de cláusulas. Não invente cláusulas ausentes nem política da empresa.
 
 1. Registre quais documentos foram lidos e quais foram apenas citados por referência. Localize incorporação de termos por URL, ordem de precedência, alteração unilateral e versão aplicável.
 2. Analise direitos sobre entradas e saídas, treinamento e reutilização, confidencialidade, retenção/exclusão, suboperadores, transferências, dados sensíveis e segurança de acordo com a atividade e jurisdição.

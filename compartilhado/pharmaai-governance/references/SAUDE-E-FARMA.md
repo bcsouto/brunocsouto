@@ -12,4 +12,4 @@ Risco reputacional, atraso e causalidade econômica exigem evidência própria. 
 
 Para IA adaptativa, ferramentas de terceiros e dossiês, confira o contexto e o texto efetivamente adotado da autoridade. Não transforme expectativa de guia, minuta, apresentação de oficina ou termo de reunião em obrigação legal universal.
 
-O [caso clínico de validação](../evals/CASO-CLINICO.md) deriva do material fornecido pelo usuário. É referência congelada de avaliação; não use suas afirmações como direito vigente ou evidência científica atual. Para tarefa real, reabra as fontes necessárias.
+O caso clínico de validação do plugin (`evals/CASO-CLINICO.md`, fora das skills) deriva do material fornecido pelo usuário. É referência congelada de avaliação; não use suas afirmações como direito vigente ou evidência científica atual. Para tarefa real, reabra as fontes necessárias.

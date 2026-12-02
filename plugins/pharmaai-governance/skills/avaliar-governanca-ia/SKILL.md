@@ -5,7 +5,7 @@ description: Conduz inventário, triagem de uso e avaliação de impacto de sist
 
 # Governança de IA
 
-Leia o [núcleo](../../references/NUCLEO.md) e o [modelo de IA](../../templates/AVALIACAO-IA.md). Use apenas as partes necessárias: inventário, triagem ou avaliação de impacto. Leia [saúde e farma](../../references/SAUDE-E-FARMA.md) em uso sanitário ou clínico e o [módulo de evidência](../../references/EVIDENCIA-CIENTIFICA-E-COMERCIAL.md) ao examinar métricas de desempenho.
+Leia o [núcleo](references/NUCLEO.md) e o [modelo de IA](assets/AVALIACAO-IA.md). Use apenas as partes necessárias: inventário, triagem ou avaliação de impacto. Leia [saúde e farma](references/SAUDE-E-FARMA.md) em uso sanitário ou clínico e o [módulo de evidência](references/EVIDENCIA-CIENTIFICA-E-COMERCIAL.md) ao examinar métricas de desempenho.
 
 1. Identifique sistema e versão, finalidade, tarefa, usuários, pessoas afetadas, território, etapa do ciclo de vida e papel da organização. Separe desenvolvimento, fornecimento, implantação, importação e outros papéis apenas quando o regime aplicável os definir.
 2. Mapeie dados de entrada/saída, proveniência, dados sensíveis, acessos, fornecedor, integrações, retenção e uso de dados para treinamento. Não peça dados pessoais reais quando uma descrição minimizada bastar.
