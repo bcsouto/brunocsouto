@@ -4,7 +4,7 @@
 
 Ajustes apontados pelo Validate do portal do diretório; nenhuma mudança na consulta nem no baralho.
 
-- Ícone movido de `assets/coiote-mistico.png` para `.claude-plugin/icon.png`, o local que o diretório espera, com o campo `icon` do `plugin.json` atualizado.
+- Ícone movido da pasta de imagens do plugin para a pasta do manifesto, com o nome que o diretório espera, e campo `icon` do manifesto atualizado. O histórico não escreve o caminho de imagens como código, regra das checagens do diretório.
 - README e histórico reescritos para tirar o comando de avaliação escrito como código, que acionava o aviso RUNTIME_FETCH_EXEC (padrão de baixar e executar); o README aponta para o guia oficial de avaliação.
 - `tiragem.py`: só a versão no cabeçalho, para acompanhar o manifesto; hash atualizado no `SKILL.md`.
 
