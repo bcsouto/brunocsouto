@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
 
       - name: Instalar a CLI do Claude Code
-        run: npm install --global --ignore-scripts @anthropic-ai/claude-code@2.1.334
+        run: npm install --global @anthropic-ai/claude-code@2.1.334
 
       - name: Validar marketplace e plugins
         run: |
