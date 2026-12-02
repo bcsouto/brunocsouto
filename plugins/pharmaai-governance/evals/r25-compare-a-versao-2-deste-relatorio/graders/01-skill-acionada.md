@@ -1,7 +1,5 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: tool_used
+tool: Skill
+input_match: '"skill"\s*:\s*"(?:pharmaai-governance:)?auditar-evidencias"'
 ---
-
-A skill pharmaai-governance:auditar-evidencias é acionada para atender ao pedido.

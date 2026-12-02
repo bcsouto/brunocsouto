@@ -1,11 +1,11 @@
 {
   "name": "pharmaai-governance",
   "displayName": "PharmaAI Governance",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "description": "Assessoria regulatória para o setor farmacêutico e da saúde com 7 funções: auditar afirmações e fontes com dossiê verificável; analisar vigência e aplicabilidade de normas; acompanhar mudanças, consultas e prazos; comparar políticas com normas e apontar lacunas; avaliar governança e impacto de IA; revisar contratos de fornecedores de IA; organizar perfil e casos sob pedido.",
   "author": {
-    "name": "Bruno Corrêa Souto · /in/brunocsouto",
-    "url": "https://www.linkedin.com/in/brunocsouto/"
+    "name": "Bruno Corrêa Souto · in/brunocsouto",
+    "url": "https://www.linkedin.com/in/brunocsouto"
   },
   "homepage": "https://github.com/bcsouto/brunocsouto/tree/main/plugins/pharmaai-governance",
   "repository": "https://github.com/bcsouto/brunocsouto",

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+name: Validar plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Instalar a CLI do Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.334
+
+      - name: Validar marketplace e plugins
+        run: |
+          claude plugin validate --strict .
+          claude plugin validate --strict ./plugins/coiote-mistico
+          claude plugin validate --strict ./plugins/pharmaai-governance
+
+      - name: Conferir cópias comuns do PharmaAI Governance
+        run: python3 -I tools/sincronizar_compartilhado.py --verificar
+
+      - name: Testes do Coiote Místico
+        run: python3 -I -m unittest discover -s plugins/coiote-mistico/tests -p "test_*.py" -v
+
+      - name: Testes do PharmaAI Governance
+        run: python3 -I -m unittest discover -s plugins/pharmaai-governance/tests -p "test_*.py" -v

@@ -3,13 +3,14 @@ Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
 
 Este plugin usa duas licenças, conforme a parte:
 
-1. Código: plugins/coiote-mistico/skills/consulta-oracular/scripts/tiragem.py
+1. Código: plugins/coiote-mistico/skills/consulta-oracular/scripts/tiragem.py e
+   plugins/coiote-mistico/tests/
    Licença MIT. Texto integral em LICENSES/MIT.txt.
 
 2. Todo o restante: o catálogo das 78 cartas
    (plugins/coiote-mistico/skills/consulta-oracular/references/catalogo.json), SKILL.md,
    README.md, ícone, persona, roteiro da
-   consulta e textos do plugin
+   consulta, cenários de avaliação (evals/) e textos do plugin
    Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional
    (CC BY-NC-ND 4.0). Texto integral em LICENSES/CC-BY-NC-ND-4.0.txt e em
    https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
@@ -27,16 +28,27 @@ SPDX-License-Identifier: MIT AND CC-BY-NC-ND-4.0
 --------------------------------------------------------------------
 
 PharmaAI Governance
-Copyright (c) 2026 Bruno Corrêa Souto · /in/brunocsouto
+Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
 
 1. Código: plugins/pharmaai-governance/skills/auditar-evidencias/scripts/validate_dossier.py,
    plugins/pharmaai-governance/skills/auditar-evidencias/schemas/*.schema.json
    e plugins/pharmaai-governance/tests/
    Licença MIT. Texto integral em LICENSES/MIT.txt.
 
-2. Todo o restante de plugins/pharmaai-governance/
+2. Todo o restante de plugins/pharmaai-governance/ e a fonte comum das
+   referências e dos modelos em compartilhado/pharmaai-governance/
    CC BY-NC-ND 4.0. Texto integral em LICENSES/CC-BY-NC-ND-4.0.txt.
 
 Detalhes em plugins/pharmaai-governance/LICENSE.
+
+SPDX-License-Identifier: MIT AND CC-BY-NC-ND-4.0
+
+--------------------------------------------------------------------
+
+Ferramentas do repositório
+Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
+
+tools/ e .github/workflows/ estão sob a licença MIT.
+SECURITY.md e README.md estão sob a CC BY-NC-ND 4.0.
 
 SPDX-License-Identifier: MIT AND CC-BY-NC-ND-4.0

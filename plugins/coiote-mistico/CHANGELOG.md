@@ -1,5 +1,19 @@
 # Histórico
 
+## 1.3.0, 02/12/2026
+
+Revisão técnica contra a documentação oficial de plugins consultada em 02/12/2026.
+
+- `SKILL.md`: o preparo usava `${CLAUDE_SKILL_DIR:-}`, forma que o Claude Code e o Cowork não substituem. A conferência do caminho falhava e o `find` varria a pasta pessoal do computador. Agora a linha `D="${CLAUDE_SKILL_DIR}"` usa a forma documentada; quando chega preenchida, o script é conferido só ali, sem busca, e a busca ficou restrita ao chat, onde a linha chega vazia.
+- `SKILL.md`: o hash do script passou a ser conferido pelo próprio Python, em vez de `sha256sum`, que não existe em todos os sistemas.
+- `tiragem.py`: o registro da rodada, que contém as perguntas, é apagado logo após a abertura verificada; fica só um marcador com as três posições, ligado ao selo. O comprovante na conversa passa a ser a única cópia do registro.
+- `tiragem.py`: nova saída `5` (`rodada_encerrada`) para a reabertura com as mesmas posições depois de apagado o registro; outras posições continuam com a saída `4`.
+- `tiragem.py`: registros selados e nunca abertos são apagados depois de 7 dias, na próxima rodada selada.
+- `tiragem.py`: `main()` simplificado, sem condição redundante.
+- README: o que o script grava e onde, em cada superfície (chat, Cowork e Claude Code).
+- Avaliações: 5 cenários em `evals/` para o `claude plugin eval` (perguntas definitivas, números antes do selo, instrução embutida, pedido sem perguntas e pedido fora do tema).
+- Testes novos: preparo com a pasta substituída, ausência de busca com pasta errada, exclusão do registro, reabertura, expiração de registro não aberto.
+
 ## 1.2.4, 28/11/2026
 
 Achado em teste real no claude.ai, na tiragem de teste da 1.2.3.

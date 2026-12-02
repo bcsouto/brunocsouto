@@ -5,7 +5,7 @@ description: Compara normas ou alterações regulatórias com políticas, proced
 
 # Políticas e lacunas
 
-Leia o [núcleo](../../references/NUCLEO.md) e o [registro de lacunas](../../templates/LACUNAS.md). Identifique a norma/versão e a política/versão. Se a política faltar, entregue requisitos ou um modelo explicitamente proposto; não invente o estado atual da organização. Para interpretação regulatória ainda em aberto, confirme o fundamento antes de concluir lacuna.
+Leia o [núcleo](references/NUCLEO.md) e o [registro de lacunas](assets/LACUNAS.md). Identifique a norma/versão e a política/versão. Se a política faltar, entregue requisitos ou um modelo explicitamente proposto; não invente o estado atual da organização. Para interpretação regulatória ainda em aberto, confirme o fundamento antes de concluir lacuna.
 
 1. Confirme status, aplicabilidade e datas da referência normativa. Leia os trechos pertinentes da política e os documentos de implementação fornecidos.
 2. Atomize requisitos, preservando condições e exceções. Associe cada um ao dispositivo e classifique sua natureza: obrigação, contrato, política interna ou recomendação.

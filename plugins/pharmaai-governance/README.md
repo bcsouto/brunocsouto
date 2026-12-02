@@ -1,6 +1,6 @@
-# PharmaAI Governance 1.0.6
+# PharmaAI Governance 1.1.0
 
-Autor: Bruno Corrêa Souto · /in/brunocsouto
+Autor: Bruno Corrêa Souto · in/brunocsouto
 
 Categoria: Regulatório (subcategorias: Compliance e Governança de IA)
 
@@ -28,7 +28,7 @@ Assessoria regulatória e de governança de IA com auditoria rastreável de evid
 | `revisar-fornecedor-ia` | Contratos, DPA e evidências de fornecedores de IA | Pontos de risco, perguntas e cláusulas |
 | `configurar-assessoria` | Somente sob pedido explícito de perfil ou continuidade | Perfil regulatório e índice de casos |
 
-As skills compartilham `references/NUCLEO.md` (princípios, tabela única de estados de suporte e mapa de passagem entre skills), `references/FONTES.md` (tratamento de fontes, mapa por jurisdição e protocolo AnvisaLegis), `references/EVIDENCIA-CIENTIFICA-E-COMERCIAL.md` (estudos, métricas de IA e anúncios) e `references/SAUDE-E-FARMA.md` (módulo setorial). Os modelos de registro ficam em `templates/`.
+Cada skill traz, na própria pasta, `references/NUCLEO.md` (princípios, tabela única de estados de suporte e mapa de passagem entre skills), `references/FONTES.md` (tratamento de fontes, mapa por jurisdição e protocolo AnvisaLegis), `references/EVIDENCIA-CIENTIFICA-E-COMERCIAL.md` (estudos, métricas de IA e anúncios) e `references/SAUDE-E-FARMA.md` (módulo setorial), além dos modelos de registro que usa em `assets/`. As cópias são idênticas e vêm de uma fonte única do repositório, porque no chat do claude.ai só a pasta de cada skill chega ao ambiente de execução.
 
 ## Como usar
 
@@ -43,6 +43,12 @@ claude plugin install pharmaai-governance@brunocsouto
 
 Para teste local: `claude --plugin-dir ./pharmaai-governance`. As skills são acionadas pela descrição ou pelo nome, por exemplo `/pharmaai-governance:auditar-evidencias`.
 
+## O que executa e que dados usa
+
+O plugin é feito de instruções em Markdown e de um único programa: o validador `skills/auditar-evidencias/scripts/validate_dossier.py`, em Python e só com a biblioteca padrão. Ele roda apenas quando o dossiê JSON é pedido e a sessão tem execução de código, lê os arquivos locais indicados (dossiê, textos das fontes e dossiê anterior), não acessa a rede e não grava nada. Por causa desse validador, a página do plugin no claude.ai informa que ele pode executar código; nenhuma outra skill roda programas.
+
+Pesquisas na web e leitura de anexos usam as ferramentas da própria sessão. O plugin não tem conector, hooks nem servidor MCP e não envia dados a nenhum serviço próprio.
+
 ## Limites
 
 Acesso à web, leitura de arquivos, OCR e execução de Python dependem das ferramentas da sessão. O plugin não inclui servidor MCP, banco de dados, memória própria nem agendamento; consulta pontual não cria vigilância contínua. Não certifica conformidade, verdade das afirmações, eficácia clínica ou resultado financeiro. Estados de suporte descrevem a relação com as evidências consultadas.
@@ -51,15 +57,15 @@ Acesso à web, leitura de arquivos, OCR e execução de Python dependem das ferr
 
 ```text
 claude plugin validate .
-python3 tests/test_estrutura.py
-python3 tests/test_dossier.py
+python3 -I tests/test_estrutura.py
+python3 -I tests/test_dossier.py
 claude plugin eval . --allow-tools Write,Edit,Bash
 ```
 
-O último comando roda os 29 cenários de `evals/` com e sem o plugin; são execuções reais do modelo, cobradas na conta.
+O último comando roda os 29 cenários de `evals/` com e sem o plugin; são execuções reais do modelo, cobradas na conta. Cada cenário tem um avaliador `tool_used` que confere qual skill foi acionada, sem custo de juiz, e ao menos um critério de resultado julgado por modelo.
 
 ## Licença
 
 O plugin usa duas licenças. O código (o validador `validate_dossier.py`, os esquemas JSON do dossiê e os testes) está sob a licença MIT. Todo o restante (instruções das skills, referências, modelos, cenários, README e ícone) está sob a Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0): pode ser copiado e redistribuído sem alterações, com crédito ao autor e sem fins comerciais. Versões modificadas e uso comercial dependem de autorização prévia e por escrito. Veja `LICENSE` e `LICENSES/`.
 
-Versões: plugin 1.0.6. O formato do dossiê JSON tem numeração própria, 1.1.0, e o validador também lê o formato 1.0.0. Proveniência em `NOTICE.md`; documentação oficial consultada em `docs/ANTHROPIC.md`.
+Versões: plugin 1.1.0. O formato do dossiê JSON tem numeração própria, 1.1.0, e o validador também lê o formato 1.0.0. Proveniência em `NOTICE.md`; documentação oficial consultada em `docs/ANTHROPIC.md`.

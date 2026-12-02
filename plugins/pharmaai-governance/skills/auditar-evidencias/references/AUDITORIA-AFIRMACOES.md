@@ -2,7 +2,7 @@
 
 O SKILL.md define o fluxo. Audite o escopo pedido; selecione afirmações materiais ou examine todas quando solicitado. Divida frase com número, causa e resultado em unidades independentes quando seus suportes diferirem. Guarde localizador do material auditado e das evidências.
 
-Aplique os quatro estados e seus critérios conforme a tabela de estados em `../../../references/NUCLEO.md`.
+Aplique os quatro estados e seus critérios conforme a tabela de estados em `NUCLEO.md`.
 
 Citação de contexto não é apoio. Associação não estabelece causalidade. Contradição exige comparação do mesmo objeto, período, população e definição. Evidências de períodos distintos podem mostrar mudança, não conflito. Em conflito não resolvido, registre ambas e o motivo; não selecione a fonte mais conveniente.
 

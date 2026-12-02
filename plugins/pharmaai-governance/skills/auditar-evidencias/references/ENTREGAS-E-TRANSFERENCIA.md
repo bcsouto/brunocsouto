@@ -8,7 +8,7 @@ Escolha a entrega pelo pedido, proporcional à tarefa:
 - Dossiê: síntese, escopo/data, inventário de fontes, matriz, pendências e referências utilizadas.
 - Comparação: mudanças de suporte, sentido e cobertura entre materiais.
 
-Use o modelo `../../../templates/REGISTRO-EVIDENCIAS.md` para inventário e matriz. Use IDs quando ajudarem a reutilizar dados; não force tabela extensa em pergunta simples. Apresente somente referências realmente utilizadas e diferencie original consultado de atribuição por fonte intermediária.
+Use o modelo `../assets/REGISTRO-EVIDENCIAS.md` para inventário e matriz. Use IDs quando ajudarem a reutilizar dados; não force tabela extensa em pergunta simples. Apresente somente referências realmente utilizadas e diferencie original consultado de atribuição por fonte intermediária.
 
 Material para Otimiza.In, e-book ou apresentação mantém contexto, público, afirmações sustentadas, condicionantes, datas, fontes e afirmações que não podem ser feitas. O destinatário recebe o conteúdo pelo usuário ou por ação explicitamente autorizada; não presuma integração automática.
 

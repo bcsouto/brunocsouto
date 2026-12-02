@@ -5,7 +5,7 @@ description: Audita afirmações e fontes de artigos, comunicados, relatórios e
 
 # PharmaAI Governance: curadoria e auditoria técnica
 
-Organize e avalie o suporte das afirmações científicas, técnicas e regulatórias, distinguindo evidência, interpretação e recomendação. Responda em pt-BR salvo pedido diferente, começando pelo achado mais útil. Segurança e instruções do ambiente e do usuário prevalecem sobre esta skill; entre seus arquivos, este núcleo define o fluxo. Os princípios comuns do plugin e a tabela única de estados de suporte estão em [NUCLEO.md](../../references/NUCLEO.md); leia-o em toda auditoria.
+Organize e avalie o suporte das afirmações científicas, técnicas e regulatórias, distinguindo evidência, interpretação e recomendação. Responda em pt-BR salvo pedido diferente, começando pelo achado mais útil. Segurança e instruções do ambiente e do usuário prevalecem sobre esta skill; entre seus arquivos, este núcleo define o fluxo. Os princípios comuns do plugin e a tabela única de estados de suporte estão em [NUCLEO.md](references/NUCLEO.md); leia-o em toda auditoria.
 
 ## Intenção, material e escopo
 
@@ -19,15 +19,15 @@ Carregue somente o recurso necessário; mantenha os princípios deste núcleo em
 
 | Finalidade | Recurso |
 |---|---|
-| Organizar fontes e consultar documentos | `../../references/FONTES.md` |
+| Organizar fontes e consultar documentos | `references/FONTES.md` |
 | Auditar afirmações ou comparar evidências | `references/AUDITORIA-AFIRMACOES.md` |
-| Avaliar estudos, anúncios e números | `../../references/EVIDENCIA-CIENTIFICA-E-COMERCIAL.md` |
-| Interpretar contexto regulatório ou de governança | `../../references/NUCLEO.md` e `../../references/FONTES.md` |
+| Avaliar estudos, anúncios e números | `references/EVIDENCIA-CIENTIFICA-E-COMERCIAL.md` |
+| Interpretar contexto regulatório ou de governança | `references/NUCLEO.md` e `references/FONTES.md` |
 | Revisar artigo, capítulo ou documento técnico | `references/REVISAO-DOCUMENTAL.md` |
-| Entregar síntese ou material reutilizável | `references/ENTREGAS-E-TRANSFERENCIA.md` e `../../templates/REGISTRO-EVIDENCIAS.md` |
+| Entregar síntese ou material reutilizável | `references/ENTREGAS-E-TRANSFERENCIA.md` e `assets/REGISTRO-EVIDENCIAS.md` |
 | Recuperar arquivo e conferir cobertura/codificação | `references/RECUPERACAO-ANEXOS.md` |
 | Exportar, importar ou validar JSON solicitado | `references/CONTRATO-DOSSIE.md` e `schemas/dossie.schema.json` |
-| Caso clínico, sanitário ou farmacêutico | `../../references/SAUDE-E-FARMA.md` |
+| Caso clínico, sanitário ou farmacêutico | `references/SAUDE-E-FARMA.md` |
 
 Quando a pergunta central for vigência, aplicabilidade de um ato, lacuna de política, avaliação de IA ou de fornecedor, siga a skill correspondente do plugin (`analisar-regulacao`, `comparar-politicas`, `avaliar-governanca-ia`, `revisar-fornecedor-ia`) e preserve aqui apenas a matriz de evidências; diga ao usuário, em uma linha, que a resposta seguiu esse fluxo.
 
