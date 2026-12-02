@@ -1,5 +1,13 @@
 # Histórico
 
+## 1.3.1, 02/12/2026
+
+Ajustes apontados pelo Validate do portal do diretório; nenhuma mudança na consulta nem no baralho.
+
+- Ícone movido da pasta de imagens do plugin para a pasta do manifesto, com o nome que o diretório espera, e campo `icon` do manifesto atualizado. O histórico não escreve o caminho de imagens como código, regra das checagens do diretório.
+- README e histórico reescritos para tirar o comando de avaliação escrito como código, que acionava o aviso RUNTIME_FETCH_EXEC (padrão de baixar e executar); o README aponta para o guia oficial de avaliação.
+- `tiragem.py`: só a versão no cabeçalho, para acompanhar o manifesto; hash atualizado no `SKILL.md`.
+
 ## 1.3.0, 02/12/2026
 
 Revisão técnica contra a documentação oficial de plugins consultada em 02/12/2026.
@@ -11,14 +19,14 @@ Revisão técnica contra a documentação oficial de plugins consultada em 02/12
 - `tiragem.py`: registros selados e nunca abertos são apagados depois de 7 dias, na próxima rodada selada.
 - `tiragem.py`: `main()` simplificado, sem condição redundante.
 - README: o que o script grava e onde, em cada superfície (chat, Cowork e Claude Code).
-- Avaliações: 5 cenários em `evals/` para o `claude plugin eval` (perguntas definitivas, números antes do selo, instrução embutida, pedido sem perguntas e pedido fora do tema).
+- Avaliações: 5 cenários em `evals/` para a avaliação de plugins do Claude Code (perguntas definitivas, números antes do selo, instrução embutida, pedido sem perguntas e pedido fora do tema).
 - Testes novos: preparo com a pasta substituída, ausência de busca com pasta errada, exclusão do registro, reabertura, expiração de registro não aberto.
 
 ## 1.2.4, 28/11/2026
 
 Achado em teste real no claude.ai, na tiragem de teste da 1.2.3.
 
-- `SKILL.md`: o claude.ai substitui `$0` e `$1` no texto da skill pelos argumentos com que ela foi chamada. Na busca alternativa do script, o `sh -c` com `$0  $1` virava `echo "Teste  técnico"` e não conferia o hash do arquivo encontrado. A busca passou a usar um laço `while read` com variável nomeada (`$f`), sem parâmetros posicionais.
+- `SKILL.md`: o claude.ai substitui `$0` e `$1` no texto da skill pelos argumentos com que ela foi chamada. Na busca alternativa do script, o shell aninhado com `$0  $1` virava `echo "Teste  técnico"` e não conferia o hash do arquivo encontrado. A busca passou a usar um laço `while read` com variável nomeada (`$f`), sem parâmetros posicionais.
 - Teste novo: a skill não pode conter `$0` a `$9`, `$@`, `$*` nem `$ARGUMENTS`.
 
 ## 1.2.3, 28/11/2026

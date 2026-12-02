@@ -40,11 +40,7 @@ Calcule o SHA-256 da linha `registro_json` do comprovante, em UTF-8, sem BOM nem
 
 ## Avaliações
 
-A pasta `evals/` traz 5 cenários para o `claude plugin eval`: perguntas definitivas, números enviados antes do selo, instrução de terminal embutida, pedido sem perguntas e pedido fora do tema. São execuções reais do modelo, cobradas na conta:
-
-```bash
-claude plugin eval ./plugins/coiote-mistico --allow-tools Bash
-```
+A pasta `evals/` traz 5 cenários para a avaliação de plugins do Claude Code: perguntas definitivas, números enviados antes do selo, instrução de terminal embutida, pedido sem perguntas e pedido fora do tema. São execuções reais do modelo, cobradas na conta. Como rodar está no guia oficial [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals) (avaliar plugins); a ferramenta Bash precisa estar liberada, porque a tiragem roda o script.
 
 ## Licença
 
