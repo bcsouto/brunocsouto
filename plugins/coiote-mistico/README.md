@@ -23,13 +23,28 @@ Se você já tiver a skill `consulta-oracular` instalada sozinha, desative-a dep
 
 ## O que executa e que dados usa
 
-A skill pede ao Claude que copie o script Python e o catálogo das cartas do próprio plugin para o ambiente de execução de código, confira o SHA-256 do script e o rode com a biblioteca padrão do Python, sem instalar pacotes. O script confere o SHA-256 do catálogo antes de cada tiragem. O script embaralha o baralho, grava o registro da tiragem em `~/.coiote-mistico/` dentro desse ambiente e confere o selo na abertura.
+A skill pede ao Claude que copie o script Python e o catálogo das cartas do próprio plugin para uma pasta de trabalho temporária, confira o SHA-256 do script e o rode com a biblioteca padrão do Python, sem instalar pacotes. O script confere o SHA-256 do catálogo antes de cada tiragem, embaralha o baralho e grava o registro da rodada, com as três perguntas, em `~/.coiote-mistico/`.
 
-O plugin não tem conector, hooks nem servidor MCP, não acessa a rede e não envia dados a nenhum serviço externo. As perguntas e o registro ficam na conversa e no ambiente de execução do próprio Claude. Se esse ambiente reiniciar entre o selo e a escolha, a rodada é encerrada sem revelar cartas.
+Onde isso acontece depende da superfície:
+
+- **Chat do claude.ai:** no ambiente de execução de código do próprio Claude. Só ali, se for preciso, o Claude procura a cópia da skill nas pastas desse ambiente.
+- **Claude Code e Cowork local:** no seu computador, na pasta pessoal. O caminho da skill chega pronto e não há busca de arquivos.
+
+Logo depois da abertura verificada, o script apaga o registro com as perguntas e guarda só um marcador com as três posições escolhidas, ligado ao selo, para impedir uma segunda escolha na mesma rodada. A partir daí, o comprovante na conversa é a única cópia do registro. Registros selados e nunca abertos são apagados depois de 7 dias, na próxima rodada selada.
+
+O plugin não tem conector, hooks nem servidor MCP, não acessa a rede e não envia dados a nenhum serviço externo.
 
 ## Conferir um selo
 
 Calcule o SHA-256 da linha `registro_json` do comprovante, em UTF-8, sem BOM nem quebra de linha ao final. O resultado deve ser igual ao selo publicado antes da escolha.
+
+## Avaliações
+
+A pasta `evals/` traz 5 cenários para o `claude plugin eval`: perguntas definitivas, números enviados antes do selo, instrução de terminal embutida, pedido sem perguntas e pedido fora do tema. São execuções reais do modelo, cobradas na conta:
+
+```bash
+claude plugin eval ./plugins/coiote-mistico --allow-tools Bash
+```
 
 ## Licença
 

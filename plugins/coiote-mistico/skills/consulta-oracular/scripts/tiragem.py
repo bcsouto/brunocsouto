@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Bruno Corrêa Souto
-"""Coiote Místico 1.2.4: selo e abertura verificáveis de tiragens Rider-Waite-Smith."""
+"""Coiote Místico 1.3.0: selo e abertura verificáveis de tiragens Rider-Waite-Smith."""
 import hashlib
 import json
 import os
 import re
 import secrets
 import sys
+import time
 from pathlib import Path
 
 VERSAO = "TARO-RWS-3Q-V1"
 PASTA = Path.home() / ".coiote-mistico"
+RETENCAO_SEGUNDOS = 7 * 24 * 3600
+REGISTRO = re.compile(r"[0-9a-f]{64}\.json")
 
 CATALOGO_SHA256 = "39f9962ec406e05aef102f29ec7e446e4a6f2ce49c96196d1c97633a28e0e250"
 AQUI = Path(__file__).resolve().parent
@@ -81,8 +84,28 @@ def gravar_novo(caminho, dados):
         arquivo.write(dados)
 
 
-def ligacao(dados, posicoes):
-    return sha256(dados + b"|" + json.dumps(posicoes).encode("utf-8"))
+def ligacao(selo, posicoes):
+    return sha256(selo.encode("ascii") + b"|" + json.dumps(posicoes).encode("utf-8"))
+
+
+def apagar(caminho):
+    try:
+        if caminho.is_file() and not caminho.is_symlink():
+            caminho.unlink()
+    except OSError:
+        pass
+
+
+def expurgar_antigos():
+    limite = time.time() - RETENCAO_SEGUNDOS
+    for caminho in PASTA.iterdir():
+        if not REGISTRO.fullmatch(caminho.name) or caminho.is_symlink():
+            continue
+        try:
+            if caminho.stat().st_mtime < limite:
+                caminho.unlink()
+        except OSError:
+            pass
 
 
 def selar():
@@ -104,6 +127,7 @@ def selar():
     dados = serializar([VERSAO, perguntas, secrets.token_hex(32), baralho])
     selo = sha256(dados)
     preparar_pasta()
+    expurgar_antigos()
     caminho = PASTA / f"{selo}.json"
     gravar_novo(caminho, dados)
     if sha256(caminho.read_bytes()) != selo:
@@ -152,35 +176,44 @@ def ler_posicoes(texto):
     return posicoes
 
 
-def abrir(selo, texto):
-    posicoes = ler_posicoes(texto)
-    dados, perguntas, baralho = carregar(selo)
-    catalogo = carregar_catalogo()
-    marca = PASTA / f"{selo}.abertura.json"
+def ler_marcador(selo, marca):
     if marca.is_symlink():
         saida(3, erro="marcador_invalido", mensagem="O registro de abertura desta rodada está corrompido.")
-    if marca.is_file():
-        try:
-            gravado = json.loads(marca.read_text(encoding="utf-8"))
-            anteriores = gravado["posicoes"]
-            valido = (isinstance(anteriores, list) and len(anteriores) == 3
-                      and all(type(p) is int and 1 <= p <= 78 for p in anteriores)
-                      and gravado["ligacao"] == ligacao(dados, anteriores)
-                      and set(gravado) == {"posicoes", "ligacao"})
-        except (ValueError, UnicodeDecodeError, KeyError, TypeError, RecursionError):
-            valido = False
-        if not valido:
-            saida(3, erro="marcador_invalido", mensagem="O registro de abertura desta rodada está corrompido.")
+    try:
+        gravado = json.loads(marca.read_text(encoding="utf-8"))
+        anteriores = gravado["posicoes"]
+        valido = (set(gravado) == {"posicoes", "ligacao"}
+                  and isinstance(anteriores, list) and len(anteriores) == 3
+                  and all(type(p) is int and 1 <= p <= 78 for p in anteriores)
+                  and gravado["ligacao"] == ligacao(selo, anteriores))
+    except (ValueError, UnicodeDecodeError, KeyError, TypeError, RecursionError):
+        valido = False
+    if not valido:
+        saida(3, erro="marcador_invalido", mensagem="O registro de abertura desta rodada está corrompido.")
+    return anteriores
+
+
+def abrir(selo, texto):
+    posicoes = ler_posicoes(texto)
+    if not re.fullmatch(r"[0-9a-f]{64}", selo):
+        saida(2, erro="selo_invalido", mensagem="O selo deve ter 64 caracteres hexadecimais minúsculos.")
+    marca = PASTA / f"{selo}.abertura.json"
+    if marca.is_file() or marca.is_symlink():
+        anteriores = ler_marcador(selo, marca)
         if anteriores != posicoes:
             saida(4, erro="rodada_ja_aberta", posicoes_fixadas=anteriores,
                   mensagem="Esta rodada já foi aberta com outras posições. Uma nova escolha exige novo selo.")
-    else:
-        gravar_novo(marca, json.dumps({"posicoes": posicoes, "ligacao": ligacao(dados, posicoes)}).encode("utf-8"))
+        saida(5, erro="rodada_encerrada", posicoes_fixadas=anteriores,
+              mensagem="Esta rodada já foi aberta e o registro foi apagado. O comprovante está na conversa.")
+    dados, perguntas, baralho = carregar(selo)
+    catalogo = carregar_catalogo()
     cartas = []
     for ordem, (pergunta, posicao) in enumerate(zip(perguntas, posicoes), start=1):
         carta = catalogo[baralho[posicao - 1]]
         cartas.append({"ordem": ordem, "pergunta": pergunta, "posicao": posicao, **carta})
-    saida(0, selo=selo, verificado=True, cartas=cartas, registro_json=dados.decode("utf-8"))
+    gravar_novo(marca, json.dumps({"posicoes": posicoes, "ligacao": ligacao(selo, posicoes)}).encode("utf-8"))
+    apagar(PASTA / f"{selo}.json")
+    saida(0, selo=selo, verificado=True, cartas=cartas, registro_json=dados.decode("utf-8"), registro_apagado=True)
 
 
 def verificar():
@@ -196,14 +229,12 @@ def conferir():
 
 
 def main():
-    if len(sys.argv) >= 2 and sys.argv[1] == "selar" and len(sys.argv) == 2:
-        selar()
-    elif len(sys.argv) == 4 and sys.argv[1] == "abrir":
-        abrir(sys.argv[2], sys.argv[3])
-    elif len(sys.argv) == 2 and sys.argv[1] == "conferir":
-        conferir()
-    elif len(sys.argv) == 2 and sys.argv[1] == "verificar":
-        verificar()
+    argumentos = sys.argv[1:]
+    sem_argumentos = {"selar": selar, "conferir": conferir, "verificar": verificar}
+    if len(argumentos) == 1 and argumentos[0] in sem_argumentos:
+        sem_argumentos[argumentos[0]]()
+    elif len(argumentos) == 3 and argumentos[0] == "abrir":
+        abrir(argumentos[1], argumentos[2])
     else:
         saida(2, erro="uso", mensagem='Uso: verificar | selar < perguntas.json | abrir SELO "n1 n2 n3" | conferir < linha.txt')
 

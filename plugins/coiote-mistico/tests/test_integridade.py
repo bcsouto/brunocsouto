@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import hashlib
 import json
 import os
@@ -39,10 +40,39 @@ class Integridade(unittest.TestCase):
         texto = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"\$([0-9@*]|ARGUMENTS)", texto))
 
+    def test_pasta_da_skill_na_forma_substituida(self):
+        texto = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('D="${CLAUDE_SKILL_DIR}"', texto)
+        self.assertNotIn("${CLAUDE_SKILL_DIR:-", texto)
+        self.assertNotIn("sha256sum", texto)
+
     def test_sem_variaveis_de_ambiente_que_trocam_dados(self):
         codigo = SCRIPT.read_text(encoding="utf-8")
         self.assertNotIn("COIOTE_DIR", codigo)
         self.assertNotIn("COIOTE_CATALOGO", codigo)
+
+
+def bloco_de_preparo():
+    texto = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    return re.search(r"```bash\n(umask 077\n.*?)```", texto, re.S).group(1)
+
+
+class Preparo(unittest.TestCase):
+    def rodar_bloco(self, pasta_da_skill):
+        bloco = bloco_de_preparo().replace("${CLAUDE_SKILL_DIR}", pasta_da_skill)
+        with tempfile.TemporaryDirectory() as tmp:
+            ambiente = {"HOME": tmp, "PATH": os.environ.get("PATH", ""), "TMPDIR": tmp}
+            return subprocess.run(["bash", "-c", bloco], capture_output=True, text=True, env=ambiente, timeout=30)
+
+    def test_preparo_com_a_pasta_substituida(self):
+        r = self.rodar_bloco(str(SKILL))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertRegex(r.stdout, r"(?m)^W=/")
+
+    def test_pasta_substituida_errada_nao_busca_no_computador(self):
+        r = self.rodar_bloco("/caminho/inexistente")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("skill incompleta", r.stdout)
 
 
 class Fluxo(unittest.TestCase):
@@ -58,31 +88,54 @@ class Fluxo(unittest.TestCase):
         self.assertEqual(codigo, 0)
         return saida["selo"]
 
+    def pasta(self):
+        return Path(self.home) / ".coiote-mistico"
+
     def test_selar_e_abrir_com_permissoes_restritas(self):
         selo = self.selar()
-        pasta = Path(self.home) / ".coiote-mistico"
-        self.assertEqual(pasta.stat().st_mode & 0o777, 0o700)
-        self.assertEqual((pasta / f"{selo}.json").stat().st_mode & 0o777, 0o600)
+        self.assertEqual(self.pasta().stat().st_mode & 0o777, 0o700)
+        self.assertEqual((self.pasta() / f"{selo}.json").stat().st_mode & 0o777, 0o600)
         codigo, saida = rodar(self.home, "abrir", selo, "1 2 3")
         self.assertEqual(codigo, 0)
         self.assertTrue(saida["verificado"])
-        self.assertEqual((pasta / f"{selo}.abertura.json").stat().st_mode & 0o777, 0o600)
+        self.assertEqual((self.pasta() / f"{selo}.abertura.json").stat().st_mode & 0o777, 0o600)
 
-    def test_reabrir_com_outras_posicoes_e_recusado(self):
+    def test_registro_apagado_depois_da_abertura(self):
+        selo = self.selar()
+        codigo, saida = rodar(self.home, "abrir", selo, "1 2 3")
+        self.assertEqual(codigo, 0)
+        self.assertTrue(saida["registro_apagado"])
+        self.assertEqual(hashlib.sha256(saida["registro_json"].encode("utf-8")).hexdigest(), selo)
+        self.assertFalse((self.pasta() / f"{selo}.json").exists())
+        marcador = (self.pasta() / f"{selo}.abertura.json").read_text(encoding="utf-8")
+        self.assertNotIn("a?", marcador)
+
+    def test_reabrir_depois_de_apagado(self):
         selo = self.selar()
         rodar(self.home, "abrir", selo, "1 2 3")
-        self.assertEqual(rodar(self.home, "abrir", selo, "1 2 3")[0], 0)
-        self.assertEqual(rodar(self.home, "abrir", selo, "4 5 6")[1]["erro"], "rodada_ja_aberta")
+        codigo, saida = rodar(self.home, "abrir", selo, "1 2 3")
+        self.assertEqual((codigo, saida["erro"]), (5, "rodada_encerrada"))
+        codigo, saida = rodar(self.home, "abrir", selo, "4 5 6")
+        self.assertEqual((codigo, saida["erro"]), (4, "rodada_ja_aberta"))
+        self.assertEqual(saida["posicoes_fixadas"], [1, 2, 3])
 
     def test_marcador_adulterado_ou_trocado_e_recusado(self):
         a, b = self.selar(), self.selar()
         rodar(self.home, "abrir", a, "1 2 3")
         rodar(self.home, "abrir", b, "1 2 3")
-        pasta = Path(self.home) / ".coiote-mistico"
-        (pasta / f"{a}.abertura.json").write_text((pasta / f"{b}.abertura.json").read_text())
+        (self.pasta() / f"{a}.abertura.json").write_text((self.pasta() / f"{b}.abertura.json").read_text())
         self.assertEqual(rodar(self.home, "abrir", a, "1 2 3")[1]["erro"], "marcador_invalido")
-        (pasta / f"{b}.abertura.json").write_text("[1, 2, 3]")
+        (self.pasta() / f"{b}.abertura.json").write_text("[1, 2, 3]")
         self.assertEqual(rodar(self.home, "abrir", b, "1 2 3")[1]["erro"], "marcador_invalido")
+
+    def test_registro_nao_aberto_expira(self):
+        antigo = self.selar()
+        caminho = self.pasta() / f"{antigo}.json"
+        velho = caminho.stat().st_mtime - 8 * 24 * 3600
+        os.utime(caminho, (velho, velho))
+        recente = self.selar()
+        self.assertFalse(caminho.exists())
+        self.assertTrue((self.pasta() / f"{recente}.json").exists())
 
     def test_json_profundo_nao_gera_traceback(self):
         codigo, saida = rodar(self.home, "selar", entrada="[" * 100000)

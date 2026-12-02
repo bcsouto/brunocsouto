@@ -3,13 +3,14 @@ Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
 
 Este plugin usa duas licenças, conforme a parte:
 
-1. Código: skills/consulta-oracular/scripts/tiragem.py
+1. Código: skills/consulta-oracular/scripts/tiragem.py e
+   tests/
    Licença MIT. Texto integral em LICENSES/MIT.txt.
 
 2. Todo o restante: o catálogo das 78 cartas
    (skills/consulta-oracular/references/catalogo.json), SKILL.md,
    README.md, ícone, persona, roteiro da
-   consulta e textos do plugin
+   consulta, cenários de avaliação (evals/) e textos do plugin
    Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional
    (CC BY-NC-ND 4.0). Texto integral em LICENSES/CC-BY-NC-ND-4.0.txt e em
    https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode

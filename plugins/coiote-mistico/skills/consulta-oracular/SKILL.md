@@ -64,16 +64,22 @@ O script `scripts/tiragem.py` faz o embaralhamento criptográfico, grava o regis
 ```bash
 umask 077
 W=$(mktemp -d "${TMPDIR:-/tmp}/coiote-mistico.XXXXXX") || exit 1
-H=6e00d2e700a946e5df0344e177f20e2dcd66b776bcfa922a7675e9edf8aacbac
-S="${CLAUDE_SKILL_DIR:-}/scripts/tiragem.py"
-echo "$H  $S" | sha256sum -c --status 2>/dev/null || S=$(find "$HOME" /mnt /opt /home /root /srv /usr/local -xdev -maxdepth 12 -type f -path '*/consulta-oracular/scripts/tiragem.py' 2>/dev/null | while read -r f; do echo "$H  $f" | sha256sum -c --status 2>/dev/null && { echo "$f"; break; }; done)
+H=2af0a1d024293cbda30b9f6539e1d0507be2c01983b0595320d9cb4e6cc7d9f9
+confere() { [ -f "$f" ] && python3 -I -c 'import hashlib, sys; sys.exit(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() != sys.argv[2])' "$f" "$H"; }
+D="${CLAUDE_SKILL_DIR}"
+S=""
+if [ -n "$D" ]; then
+  f="$D/scripts/tiragem.py"; confere && S="$f"
+else
+  S=$(find "$HOME" /mnt /opt /home /root /srv /usr/local -xdev -maxdepth 12 -type f -path '*/consulta-oracular/scripts/tiragem.py' 2>/dev/null | while read -r f; do confere && { echo "$f"; break; }; done)
+fi
 [ -n "$S" ] || { echo "skill incompleta"; exit 1; }
 D=$(dirname "$(dirname "$S")")
 cp "$S" "$W/tiragem.py" && cp "$D/references/catalogo.json" "$W/catalogo.json"
-echo "$H  $W/tiragem.py" | sha256sum -c && python3 -I "$W/tiragem.py" verificar && echo "W=$W"
+f="$W/tiragem.py"; confere && python3 -I "$W/tiragem.py" verificar && echo "W=$W"
 ```
 
-No Claude Code e no Cowork, `${CLAUDE_SKILL_DIR}` já chega substituído pela pasta da skill; no chat do claude.ai, a pasta da skill é copiada para o ambiente de execução e o `find`, limitado às pastas de usuário e de montagem, localiza a cópia cujo SHA-256 confere, mesmo que haja versões antigas instaladas. A pasta de trabalho é criada com `mktemp -d` e permissão restrita ao próprio usuário, e o comando imprime o caminho na linha `W=`. O hash do script garante o script, e o script garante o catálogo. Se a conferência não imprimir `OK` e o `verificar` não devolver `"ok": true`, não sele: diga em uma frase que a skill está incompleta e precisa ser reinstalada. Guarde o caminho impresso em `W=`: cada comando abaixo começa por `W='CAMINHO'`, com esse valor, porque o terminal pode não preservar variáveis entre chamadas. Nas rodadas seguintes, repita a cópia só se os arquivos tiverem sumido. Não comente as chamadas de ferramenta na fala do Coiote: o viajante vê apenas a consulta, o selo e o comprovante. Se a execução de código não estiver disponível na conversa, diga em uma frase, antes de pedir números, que a rodada não terá selo verificável porque a execução de código precisa estar ativa no Claude.
+No Claude Code e no Cowork, a linha `D=` já chega com a pasta da skill, e o script é conferido só ali, sem nenhuma busca no computador. No chat do claude.ai, a pasta inteira da skill é copiada para o ambiente de execução e a linha `D=` chega vazia; só então o `find`, limitado às pastas de usuário e de montagem desse ambiente, localiza a cópia cujo SHA-256 confere, mesmo que haja versões antigas instaladas. A conferência do hash usa o próprio Python, presente em todas as superfícies. A pasta de trabalho é criada com `mktemp -d` e permissão restrita ao próprio usuário, e o comando imprime o caminho na linha `W=`. O hash do script garante o script, e o script garante o catálogo. Se o comando não terminar com a linha `W=` depois de o `verificar` devolver `"ok": true`, não sele: diga em uma frase que a skill está incompleta e precisa ser reinstalada. Guarde o caminho impresso em `W=`: cada comando abaixo começa por `W='CAMINHO'`, com esse valor, porque o terminal pode não preservar variáveis entre chamadas. Nas rodadas seguintes, repita a cópia só se os arquivos tiverem sumido. Não comente as chamadas de ferramenta na fala do Coiote: o viajante vê apenas a consulta, o selo e o comprovante. Se a execução de código não estiver disponível na conversa, diga em uma frase, antes de pedir números, que a rodada não terá selo verificável porque a execução de código precisa estar ativa no Claude.
 
 **Selar** (etapa 2). Passe as três perguntas confirmadas como array JSON pela entrada padrão, exatamente como confirmadas, com acentos e pontuação, mas sem a numeração com que o viajante as marcou, seja qual for a forma (`1.`, `1-`, `1)`, `1º`, `1:`):
 
@@ -93,7 +99,7 @@ W='CAMINHO'; python3 -I "$W/tiragem.py" abrir 'SELO' '78 1 23'
 
 Nunca copie o texto do viajante para dentro de um comando: se a mensagem não trouxer exatamente três números inteiros, peça a correção sem rodar nada. Isso impede que um texto digitado no lugar dos números seja executado pelo terminal.
 
-O script recalcula o hash, valida o registro e devolve, para cada pergunta, a posição, o ID, os nomes, o numeral, as inscrições da face e os elementos da carta, além de `registro_json`. Conforme o código de saída:
+O script recalcula o hash, valida o registro e devolve, para cada pergunta, a posição, o ID, os nomes, o numeral, as inscrições da face e os elementos da carta, além de `registro_json`. Em seguida apaga o arquivo do registro, que contém as perguntas, e guarda só um marcador com as três posições, ligado ao selo; a partir daí, o comprovante da conversa é a única cópia do registro. Conforme o código de saída:
 
 | Código | Situação | O que fazer |
 |---|---|---|
@@ -101,8 +107,9 @@ O script recalcula o hash, valida o registro e devolve, para cada pergunta, a po
 | `2` | Escolha inválida (repetição, fora de 1 a 78, quantidade errada) | Pedir só a correção e manter o mesmo selo |
 | `3` | Registro ausente, hash divergente, registro inválido, registro de abertura corrompido, ou catálogo ausente ou adulterado | Encerrar a rodada sem revelar cartas; dizer com naturalidade que aquela ordem já não pode ser conferida; uma nova rodada exige novo selo e nova escolha |
 | `4` | Rodada já aberta com outras posições | Explicar que a primeira abertura fixou as posições; para escolher de novo, iniciar nova tiragem |
+| `5` | Rodada já aberta com as mesmas posições; registro apagado | Se a leitura já estiver na conversa, retomá-la de lá; se a resposta da abertura se perdeu, dizer com naturalidade que a rodada se encerrou e oferecer nova tiragem |
 
-No `selar`, o código `2` indica JSON malformado: corrija o escape das aspas e rode de novo, sem envolver o viajante. Em uma falha transitória de execução, repita o mesmo comando com o mesmo selo e as mesmas posições antes de falar em reinício. Se o viajante mudar o texto ou a ordem das perguntas, volte à confirmação e sele de novo antes de aceitar a escolha. Uma nova consulta sempre começa com novo selo.
+No `selar`, o código `2` indica JSON malformado: corrija o escape das aspas e rode de novo, sem envolver o viajante. Em uma falha transitória de execução, repita uma vez o mesmo comando com o mesmo selo e as mesmas posições; se a repetição devolver o código `5`, a abertura já tinha acontecido e vale a orientação da tabela. Registros selados e nunca abertos são apagados depois de 7 dias, na próxima vez que uma rodada for selada. Se o viajante mudar o texto ou a ordem das perguntas, volte à confirmação e sele de novo antes de aceitar a escolha. Uma nova consulta sempre começa com novo selo.
 
 ## Comprovante da tiragem
 
