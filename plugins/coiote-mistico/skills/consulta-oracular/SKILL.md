@@ -64,7 +64,7 @@ O script `scripts/tiragem.py` faz o embaralhamento criptográfico, grava o regis
 ```bash
 umask 077
 W=$(mktemp -d "${TMPDIR:-/tmp}/coiote-mistico.XXXXXX") || exit 1
-H=42b5ff4395488736541ea1b36780fda96fabc4efff474b7543603f55913af342
+H=447bed8628f0bc00ee9311c3eb2820c96a1b27acd6d47fbba7d557cc2cc4b89f
 confere() { [ -f "$f" ] && python3 -I -c 'import hashlib, sys; sys.exit(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() != sys.argv[2])' "$f" "$H"; }
 D="${CLAUDE_SKILL_DIR}"
 S=""
@@ -121,13 +121,13 @@ Mantenha os detalhes técnicos fora da leitura. Se o viajante pedir explicação
 
 ## Prompt visual compilado no padrão MidasFlow
 
-Em toda consulta, depois da leitura e do comprovante, compile o prompt da prancha das três cartas no padrão MidasFlow, conforme a `kb_google_media_imagem.md` (v1.0.0), para uso no Google Flow ou no Gemini. As regras abaixo já trazem tudo o que a consulta precisa dessa base: não procure o arquivo na conversa. A imagem só é gerada se o viajante pedir em outro momento.
+Em toda consulta, depois da leitura e do comprovante, compile o prompt da prancha das três cartas no padrão MidasFlow, conforme a `kb_google_media.md` (v6.0), para uso no Google Flow ou no Gemini. As regras abaixo já trazem tudo o que a consulta precisa dessa base: não procure o arquivo na conversa. A imagem só é gerada se o viajante pedir em outro momento.
 
 Regras de compilação:
 
-- **Motor:** Nano Banana Pro, escolhido pelo nome no menu, porque a peça tem texto nas faces e composição fina, e a base roteia tipografia e fidelidade para o Pro.
-- **Proporção:** a prancha pedida é 3:2, que não está no menu do Flow web; pela regra da base, 3:2 vai a 4:3, com a troca dita em uma linha. A proporção aparece também escrita no prompt.
-- **Resolução:** gere no Pro e aplique o upscale até 2K depois; nunca prometa 4K.
+- **Motor:** Nano Banana 3, escolhido pelo nome no menu, porque a peça tem texto nas faces e composição fina, e a base roteia tipografia densa e controle fino de composição para ele.
+- **Proporção:** a prancha é 3:2, que está no menu de imagem do Flow web com o rótulo Foto. A proporção aparece também escrita no prompt.
+- **Resolução:** 2k nativo, pelo seletor que o menu mostra com o Nano Banana 3. Se o menu do viajante não oferecer 2k, a prancha sai em 1k e o upscale até 2K vem depois; nunca prometa 4K.
 - **Prosa dirigida:** instruções em inglês, em frases descritivas que cobrem os blocos canônicos da base (estilo, assunto, cenário, composição) e a luz com fonte, qualidade e efeito. Diga para que a imagem serve. Nada de lista de palavras-chave nem de adjetivo vazio.
 - **Texto definido antes:** cada face leva exatamente as inscrições da edição de 1909, copiadas de `inscricao_topo` e `inscricao_base`, entre aspas, com a mesma grafia, inclusive o `of` minúsculo e a pontuação. Campo nulo significa que aquela faixa não tem texto: as cartas de 2 a 10 trazem só o numeral no alto e nenhum título embaixo; os Ases e as cartas da corte trazem só o título embaixo e nenhum numeral. Nunca traduza, complete nem invente uma inscrição.
 - **Letreiro de época:** o texto pertence à impressão. Descreva o numeral no alto da cena, logo abaixo do filete preto da moldura, e o título numa faixa creme estreita sob a cena, contornada por um filete preto fino, ambos à mão em capitulares romanas de traço levemente irregular, na mesma tinta preta dos contornos, com o grão do papel, a leve expansão da tinta e o desgaste da carta, para que se leia como impresso junto com a litografia e não aplicado depois. Peça o texto nítido e legível.
@@ -135,7 +135,7 @@ Regras de compilação:
 - **Lateralidade:** em `elementos`, esquerda e direita são sempre de quem olha a carta. Traduza como "on the left of the card" e "on the right of the card", e use só os lados que o campo informa; não acrescente lado a um detalhe que o campo não posiciona. Inclua também a cor do céu ou do fundo quando o campo a trouxer.
 - **Escala e ordem:** três cartas inteiras, em pé, do mesmo tamanho, lado a lado, com espaçamento igual; esquerda, centro e direita seguem a ordem da escolha.
 - **Negativo semântico:** descreva em positivo o que se quer. Negativo explícito só onde a geração costuma errar: carta invertida ou girada, e texto inventado, como título nas cartas de 2 a 10 ou fonte digital. Em O Enforcado, diga que a carta está em pé e a figura, de cabeça para baixo dentro dela.
-- **Referências:** se o viajante anexar fotos das próprias cartas, associe cada anexo à carta pelo nome do arquivo ou pela ordem (no Pro, até 6 referências de objeto) e peça preservação de composição, cores e inscrições; para as demais, a iconografia clássica de Pamela Colman Smith.
+- **Referências:** se o viajante anexar fotos das próprias cartas, associe cada anexo à carta pelo nome do arquivo ou pela ordem (no Nano Banana 3, até 10 referências de objeto) e peça preservação de composição, cores e inscrições; para as demais, a iconografia clássica de Pamela Colman Smith.
 - **Privacidade:** perguntas, dados pessoais, posições, IDs e dados de verificação nunca entram no prompt. Legenda extra só se o viajante pedir, com o texto exato entre aspas e o local indicado.
 
 Frases das inscrições, escolhidas carta a carta pelos campos devolvidos:
@@ -148,7 +148,7 @@ Frases das inscrições, escolhidas carta a carta pelos campos devolvidos:
 Preencha este modelo em prosa contínua e entregue-o em um bloco `text`:
 
 ```text
-Create a horizontal 4:3 tarot reading board, a keepsake image of a three-card spread, showing exactly three Rider-Waite-Smith tarot cards standing upright side by side at identical size, evenly spaced and fully visible. The cards follow the classic iconography of Pamela Colman Smith: flat lithographic color in muted yellow, red, blue and ochre, with bold black ink outlines.
+Create a horizontal 3:2 tarot reading board, a keepsake image of a three-card spread, showing exactly three Rider-Waite-Smith tarot cards standing upright side by side at identical size, evenly spaced and fully visible. The cards follow the classic iconography of Pamela Colman Smith: flat lithographic color in muted yellow, red, blue and ochre, with bold black ink outlines.
 
 The left card is <nome_en>: <hyper-specific description from elementos, keeping only the left and right it gives>. <frase do topo> <frase da base>
 
@@ -163,9 +163,9 @@ The three cards rest on a deep indigo background inside a discreet Renaissance g
 
 Logo depois do bloco, inclua:
 
-1. A linha de ajustes de menu: `Imagem · 4:3 · Nano Banana Pro · x2 · upscale 2K depois de gerar`, sem nível de raciocínio, que o Pro não tem. Logo abaixo, a troca declarada: 3:2 pedida, 4:3 aplicada. Se a prancha tiver cartas de 2 a 10, acrescente uma linha de conferência, porque o gerador costuma errar a contagem de objetos repetidos: `Conferir nas duas imagens: <carta>, <N> <objetos> (<distribuição de elementos, se houver>)`, uma carta após a outra, e oriente a escolher a imagem que acertar.
+1. A linha de ajustes de menu: `Agente desligado · Imagem · 3:2 · Nano Banana 3 · 2k · raciocínio Alto · x2`. Ela abre com o Agente desligado porque, ligado, ele escolhe o modelo sozinho; o nível Alto é critério do MidasFlow para peça com texto na imagem. Se a prancha tiver cartas de 2 a 10, acrescente uma linha de conferência, porque o gerador costuma errar a contagem de objetos repetidos: `Conferir nas duas imagens: <carta>, <N> <objetos> (<distribuição de elementos, se houver>)`, uma carta após a outra, e oriente a escolher a imagem que acertar.
 2. Uma tabela de resumo curta: as três cartas da esquerda para a direita e as referências usadas.
 3. O **Leque do Diretor**: três variações rotuladas, cada uma em uma linha, alterando só o tratamento da prancha. **A.** Fiel: litografia clássica, como no bloco. **B.** Grimório: moldura mais ornamentada, folha de ouro e luz de vela vinda da esquerda. **C.** Ousada: leitura cinematográfica, com feixe de luz volumétrica vindo do alto sobre as cartas, sem alterar as faces.
-4. O rodapé: *Compilado por MidasFlow · sistema por Bruno Corrêa Souto · in/brunocsouto*
+4. O rodapé: *Compilado por MidasFlow · sistema por Bruno Corrêa Souto · in/bcsouto*
 
 Quando o viajante pedir outra consulta, acolha as novas perguntas e recomece.

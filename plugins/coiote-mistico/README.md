@@ -4,7 +4,7 @@ Consulta de tarô Rider-Waite-Smith conduzida pelo Coiote Místico, guardião da
 
 ## O que faz
 
-O viajante traz três perguntas. O Claude embaralha as 78 cartas com fonte criptográfica, publica um selo SHA-256 do registro antes da escolha e só então pede três números de 1 a 78. Depois da escolha, confere o selo, revela as cartas e faz a leitura pelas imagens de Pamela Colman Smith. Ao final, entrega o comprovante, que qualquer pessoa pode conferir, e um prompt de imagem da tiragem no padrão MidasFlow, para gerar no Nano Banana Pro, no Google Flow ou no Gemini.
+O viajante traz três perguntas. O Claude embaralha as 78 cartas com fonte criptográfica, publica um selo SHA-256 do registro antes da escolha e só então pede três números de 1 a 78. Depois da escolha, confere o selo, revela as cartas e faz a leitura pelas imagens de Pamela Colman Smith. Ao final, entrega o comprovante, que qualquer pessoa pode conferir, e um prompt de imagem da tiragem no padrão MidasFlow, para gerar com o Nano Banana 3, no Google Flow ou no Gemini.
 
 ## Como instalar
 
@@ -46,4 +46,4 @@ A pasta `evals/` traz 5 cenários para a avaliação de plugins do Claude Code: 
 
 O plugin usa duas licenças. O código do script `scripts/tiragem.py` está sob a licença MIT. Todo o restante (catálogo das 78 cartas, instruções da skill, persona, roteiro da consulta, README e ícone) está sob a Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0): pode ser copiado e redistribuído sem alterações, com crédito ao autor e sem fins comerciais. Versões modificadas e uso comercial dependem de autorização prévia e por escrito. Veja o arquivo `LICENSE` e a pasta `LICENSES`.
 
-Bruno Corrêa Souto · in/brunocsouto
+Bruno Corrêa Souto · in/bcsouto

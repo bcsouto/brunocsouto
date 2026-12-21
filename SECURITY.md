@@ -19,4 +19,4 @@ O README de cada plugin descreve em detalhe o que roda e que dados usa.
 
 A cada envio para `main` e a cada pull request, o fluxo `.github/workflows/validar.yml` roda `claude plugin validate --strict` no marketplace e nos dois plugins, confere as cópias comuns do PharmaAI Governance e executa os testes dos dois plugins.
 
-Bruno Corrêa Souto · in/brunocsouto
+Bruno Corrêa Souto · in/bcsouto

@@ -1,5 +1,10 @@
 # Histórico
 
+## 1.1.1, 21/12/2026
+
+- Assinatura atualizada para "Bruno Corrêa Souto · in/bcsouto" no manifesto, README, NOTICE, LICENSE e teste de autoria. O endereço do repositório não muda.
+- O repositório passou a fixar o fim de linha LF (`.gitattributes`), para que a instalação no Windows grave os mesmos bytes publicados. Nenhuma mudança de comportamento nas skills nem no dossiê.
+
 ## 1.1.0, 02/12/2026
 
 Revisão técnica contra a documentação oficial de plugins consultada em 02/12/2026.
