@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Bruno Corrêa Souto
-"""Coiote Místico 1.3.1: selo e abertura verificáveis de tiragens Rider-Waite-Smith."""
+"""Coiote Místico 1.4.0: selo e abertura verificáveis de tiragens Rider-Waite-Smith."""
 import hashlib
 import json
 import os
@@ -229,6 +229,8 @@ def conferir():
 
 
 def main():
+    for fluxo in (sys.stdin, sys.stdout):
+        fluxo.reconfigure(encoding="utf-8")
     argumentos = sys.argv[1:]
     sem_argumentos = {"selar": selar, "conferir": conferir, "verificar": verificar}
     if len(argumentos) == 1 and argumentos[0] in sem_argumentos:

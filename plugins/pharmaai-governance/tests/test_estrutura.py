@@ -14,7 +14,7 @@ LINK = re.compile(
     r'|`((?:\.\./)+[^`\s]+\.(?:md|json))`'
     r'|`((?:references|assets|schemas|scripts)/[^`\s<>]+\.(?:md|json|py))`'
 )
-AUTHOR = 'Bruno Corrêa Souto · in/brunocsouto'
+AUTHOR = 'Bruno Corrêa Souto · in/bcsouto'
 SKILL_GRADER = re.compile(r'^---\ntype: tool_used\ntool: Skill\n', re.M)
 
 

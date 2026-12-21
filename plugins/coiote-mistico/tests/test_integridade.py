@@ -16,7 +16,7 @@ SCRIPT = SKILL / "scripts/tiragem.py"
 
 def rodar(home, *args, entrada=None):
     ambiente = {"HOME": home, "PATH": os.environ.get("PATH", "")}
-    r = subprocess.run([sys.executable, "-I", str(SCRIPT), *args], input=entrada, capture_output=True, text=True, env=ambiente)
+    r = subprocess.run([sys.executable, "-I", str(SCRIPT), *args], input=entrada, capture_output=True, encoding="utf-8", env=ambiente)
     return r.returncode, json.loads(r.stdout)
 
 
@@ -29,6 +29,22 @@ class Integridade(unittest.TestCase):
     def test_versao_do_script_e_do_manifesto(self):
         versao = json.loads((RAIZ / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
         self.assertIn(f"Coiote Místico {versao}:", SCRIPT.read_text(encoding="utf-8"))
+
+    def test_prompt_visual_no_motor_atual(self):
+        texto = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("`Agente desligado · Imagem · 3:2 · Nano Banana 3 · 2k · raciocínio Alto · x2`", texto)
+        self.assertIn("Create a horizontal 3:2 tarot reading board", texto)
+        self.assertNotIn("Nano Banana Pro", texto)
+        self.assertNotIn("4:3", texto)
+
+    def test_assinatura(self):
+        autor = json.loads((RAIZ / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["author"]
+        self.assertEqual(autor["name"], "Bruno Corrêa Souto · in/bcsouto")
+        self.assertIn("sistema por Bruno Corrêa Souto · in/bcsouto*", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_arquivos_com_hash_em_lf(self):
+        for arquivo in (SCRIPT, SKILL / "references/catalogo.json"):
+            self.assertNotIn(b"\r\n", arquivo.read_bytes(), arquivo)
 
     def test_skill_sem_pasta_fixa_nem_busca_na_raiz(self):
         texto = (SKILL / "SKILL.md").read_text(encoding="utf-8")
@@ -109,6 +125,14 @@ class Fluxo(unittest.TestCase):
         self.assertFalse((self.pasta() / f"{selo}.json").exists())
         marcador = (self.pasta() / f"{selo}.abertura.json").read_text(encoding="utf-8")
         self.assertNotIn("a?", marcador)
+
+    def test_acentos_na_selagem_e_na_conferencia(self):
+        perguntas = ["O que a estação pede?", "Há razão no coração?", "Para onde vão os ventos?"]
+        _, selado = rodar(self.home, "selar", entrada=json.dumps(perguntas, ensure_ascii=False))
+        self.assertEqual(selado["perguntas"], perguntas)
+        _, aberto = rodar(self.home, "abrir", selado["selo"], "1 2 3")
+        _, conferido = rodar(self.home, "conferir", entrada=aberto["registro_json"])
+        self.assertEqual(conferido["sha256"], selado["selo"])
 
     def test_reabrir_depois_de_apagado(self):
         selo = self.selar()

@@ -1,4 +1,4 @@
-# Marketplace de plugins de Bruno Corrêa Souto · in/brunocsouto
+# Marketplace de plugins de Bruno Corrêa Souto · in/bcsouto
 
 Catálogo de plugins para o Claude (claude.ai, Cowork e Claude Code).
 
@@ -36,4 +36,4 @@ As versões novas saem por este repositório. No claude.ai, abra Personalizar, P
 
 Em todos os plugins, código sob a licença MIT; textos, instruções e imagens sob a CC BY-NC-ND 4.0 (atribuição, uso não comercial e sem obras derivadas). Cada plugin traz seu próprio `LICENSE` com a divisão exata; veja também o arquivo `LICENSE` e a pasta `LICENSES` na raiz.
 
-Bruno Corrêa Souto · in/brunocsouto
+Bruno Corrêa Souto · in/bcsouto

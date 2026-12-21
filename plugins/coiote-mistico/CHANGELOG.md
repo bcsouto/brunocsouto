@@ -1,5 +1,18 @@
 # Histórico
 
+## 1.4.0, 21/12/2026
+
+Prompt da prancha alinhado ao MidasFlow v6.0 (base verificada em 08/12/2026); nenhuma mudança na consulta, no baralho nem no selo.
+
+- `SKILL.md`: o motor passa a ser o Nano Banana 3, no lugar do Nano Banana Pro, que saiu do menu do Google Flow.
+- `SKILL.md`: a prancha volta a ser 3:2, que entrou no menu de imagem do Flow web; sai a troca declarada para 4:3.
+- `SKILL.md`: resolução 2k nativa pelo seletor do Nano Banana 3, com o upscale só como alternativa; até 10 referências de objeto, no lugar de 6.
+- `SKILL.md`: a linha de ajustes abre com "Agente desligado" e traz resolução e nível de raciocínio.
+- Instalação no Windows: o repositório passou a fixar o fim de linha LF (`.gitattributes`). Sem isso, o git do Windows podia gravar o script com CRLF, o SHA-256 deixava de conferir e a consulta parava no preparo com "skill incompleta".
+- Assinatura atualizada para "Bruno Corrêa Souto · in/bcsouto". O endereço do repositório não muda.
+- `tiragem.py`: entrada e saída fixadas em UTF-8. No Windows, o Python usava a codificação do sistema: perguntas com acento eram seladas corrompidas e a conferência do comprovante devolvia outro hash. Hash do script atualizado no `SKILL.md`.
+- Testes novos: acentos na selagem e na conferência, motor e ajustes do prompt visual, assinatura e fim de linha dos arquivos conferidos por hash.
+
 ## 1.3.1, 02/12/2026
 
 Ajustes apontados pelo Validate do portal do diretório; nenhuma mudança na consulta nem no baralho.
