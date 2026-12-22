@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,8 +15,15 @@ SKILL = RAIZ / "skills/consulta-oracular"
 SCRIPT = SKILL / "scripts/tiragem.py"
 
 
+def ambiente_isolado(home, **extras):
+    """No Windows, a pasta do usuário vem de USERPROFILE e o Python e o bash precisam das variáveis do sistema."""
+    if os.name == "nt":
+        return {**os.environ, "HOME": home, "USERPROFILE": home, **extras}
+    return {"HOME": home, "PATH": os.environ.get("PATH", ""), **extras}
+
+
 def rodar(home, *args, entrada=None):
-    ambiente = {"HOME": home, "PATH": os.environ.get("PATH", "")}
+    ambiente = ambiente_isolado(home)
     r = subprocess.run([sys.executable, "-I", str(SCRIPT), *args], input=entrada, capture_output=True, encoding="utf-8", env=ambiente)
     return r.returncode, json.loads(r.stdout)
 
@@ -73,12 +81,26 @@ def bloco_de_preparo():
     return re.search(r"```bash\n(umask 077\n.*?)```", texto, re.S).group(1)
 
 
+def achar_bash():
+    """No Windows, usa o bash do Git, que fora do Git Bash não fica no PATH."""
+    git = shutil.which("git") if os.name == "nt" else None
+    if git:
+        for pasta in Path(git).resolve().parents:
+            if (pasta / "bin/bash.exe").is_file():
+                return str(pasta / "bin/bash.exe")
+    return shutil.which("bash")
+
+
+BASH = achar_bash()
+
+
+@unittest.skipUnless(BASH, "bash não encontrado")
 class Preparo(unittest.TestCase):
     def rodar_bloco(self, pasta_da_skill):
         bloco = bloco_de_preparo().replace("${CLAUDE_SKILL_DIR}", pasta_da_skill)
         with tempfile.TemporaryDirectory() as tmp:
-            ambiente = {"HOME": tmp, "PATH": os.environ.get("PATH", ""), "TMPDIR": tmp}
-            return subprocess.run(["bash", "-c", bloco], capture_output=True, text=True, env=ambiente, timeout=30)
+            ambiente = ambiente_isolado(tmp, TMPDIR=tmp)
+            return subprocess.run([BASH, "-c", bloco], capture_output=True, text=True, env=ambiente, timeout=30)
 
     def test_preparo_com_a_pasta_substituida(self):
         r = self.rodar_bloco(str(SKILL))
@@ -109,12 +131,14 @@ class Fluxo(unittest.TestCase):
 
     def test_selar_e_abrir_com_permissoes_restritas(self):
         selo = self.selar()
-        self.assertEqual(self.pasta().stat().st_mode & 0o777, 0o700)
-        self.assertEqual((self.pasta() / f"{selo}.json").stat().st_mode & 0o777, 0o600)
+        if os.name != "nt":
+            self.assertEqual(self.pasta().stat().st_mode & 0o777, 0o700)
+            self.assertEqual((self.pasta() / f"{selo}.json").stat().st_mode & 0o777, 0o600)
         codigo, saida = rodar(self.home, "abrir", selo, "1 2 3")
         self.assertEqual(codigo, 0)
         self.assertTrue(saida["verificado"])
-        self.assertEqual((self.pasta() / f"{selo}.abertura.json").stat().st_mode & 0o777, 0o600)
+        if os.name != "nt":
+            self.assertEqual((self.pasta() / f"{selo}.abertura.json").stat().st_mode & 0o777, 0o600)
 
     def test_registro_apagado_depois_da_abertura(self):
         selo = self.selar()

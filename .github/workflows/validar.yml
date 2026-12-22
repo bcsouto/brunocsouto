@@ -26,6 +26,7 @@ jobs:
           claude plugin validate --strict .
           claude plugin validate --strict ./plugins/coiote-mistico
           claude plugin validate --strict ./plugins/pharmaai-governance
+          claude plugin validate --strict ./plugins/ecossistema-regulatorio
 
       - name: Conferir cópias comuns do PharmaAI Governance
         run: python3 -I tools/sincronizar_compartilhado.py --verificar
@@ -35,3 +36,6 @@ jobs:
 
       - name: Testes do PharmaAI Governance
         run: python3 -I -m unittest discover -s plugins/pharmaai-governance/tests -p "test_*.py" -v
+
+      - name: Testes do Ecossistema Regulatório
+        run: python3 -I -m unittest discover -s plugins/ecossistema-regulatorio/tests -p "test_*.py" -v
