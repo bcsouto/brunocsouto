@@ -29,6 +29,20 @@
         "Anvisa",
         "auditoria"
       ]
+    },
+    {
+      "name": "ecossistema-regulatorio",
+      "source": "./plugins/ecossistema-regulatorio",
+      "description": "Assessoria técnico-regulatória para medicamentos, dispositivos médicos e IA no Brasil, na União Europeia e nos Estados Unidos, com base de conhecimento versionada e dez modos de trabalho.",
+      "category": "Regulatório",
+      "tags": [
+        "regulatório",
+        "Anvisa",
+        "FDA",
+        "AI Act",
+        "GxP",
+        "dispositivos médicos"
+      ]
     }
   ]
 }
