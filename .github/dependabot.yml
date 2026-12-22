@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Mantém atualizadas as actions usadas em .github/workflows.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
