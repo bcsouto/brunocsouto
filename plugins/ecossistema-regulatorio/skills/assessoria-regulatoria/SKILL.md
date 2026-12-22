@@ -2,8 +2,8 @@
 name: assessoria-regulatoria
 description: Presta assessoria técnico-regulatória em ciências da vida (medicamentos, dispositivos médicos, software como dispositivo médico, diagnóstico in vitro e inteligência artificial) no Brasil, na União Europeia e nos Estados Unidos, com base de conhecimento versionada. Usar quando a mensagem for só "menu" (lista os dez modos de trabalho) ou começar com consultar, estudar, enquadrar, auditar, riscos, validar, fornecedor, mudancas, atualizar ou relatorio; também quando o pedido envolver Anvisa, RDC, BPF, GxP, validação de sistemas (CSV, CSA, GAMP 5), integridade de dados, 21 CFR Part 11, enquadramento ou classe de risco de SaMD ou IVD, MDR, IVDR, AI Act, PCCP, vigilância, LGPD ou RGPD em saúde, auditoria de documentos regulatórios, riscos de agentes de IA, diligência de fornecedor de IA, estudo dirigido desses temas ou atualização da base.
 metadata:
-  version: "1.3.0"
-  author: "Bruno Corrêa Souto · in/bcsouto"
+  version: "1.3.1"
+  author: "Bruno Corrêa Souto · in/brunocsouto"
 ---
 
 # Assessoria regulatória em ciências da vida
