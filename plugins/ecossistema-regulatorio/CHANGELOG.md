@@ -2,6 +2,10 @@
 
 Versões do plugin ecossistema-regulatorio, em versionamento semântico. O histórico detalhado do conteúdo regulatório fica no fim de `skills/assessoria-regulatoria/references/base-regulatoria.md`.
 
+## 1.3.1 · 22/12/2026
+
+- Alterado: assinatura de volta a "Bruno Corrêa Souto · in/brunocsouto". Base de conhecimento e instruções da skill sem mudança.
+
 ## 1.3.0 · 21/12/2026
 
 Primeira versão pública, revista contra a documentação oficial de plugins e de skills da Anthropic consultada em 21/12/2026. Base de conhecimento (v1.7.0) e instruções da skill sem mudança; só a descrição que a aciona foi reordenada.

@@ -1,5 +1,9 @@
 # Histórico
 
+## 1.1.2, 22/12/2026
+
+- Assinatura de volta a "Bruno Corrêa Souto · in/brunocsouto" no manifesto, README, NOTICE, LICENSE e teste de autoria. Nenhuma mudança de comportamento.
+
 ## 1.1.1, 21/12/2026
 
 - Assinatura atualizada para "Bruno Corrêa Souto · in/bcsouto" no manifesto, README, NOTICE, LICENSE e teste de autoria. O endereço do repositório não muda.

@@ -1,11 +1,11 @@
 {
   "name": "ecossistema-regulatorio",
   "displayName": "Ecossistema Regulatório em Ciências da Vida",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Assessoria técnico-regulatória para medicamentos, dispositivos médicos e inteligência artificial no Brasil, na União Europeia e nos Estados Unidos, com base de conhecimento versionada, dez modos de trabalho e reconferência seletiva das fontes oficiais.",
   "author": {
-    "name": "Bruno Corrêa Souto · in/bcsouto",
-    "url": "https://www.linkedin.com/in/bcsouto"
+    "name": "Bruno Corrêa Souto · in/brunocsouto",
+    "url": "https://www.linkedin.com/in/brunocsouto"
   },
   "homepage": "https://github.com/bcsouto/brunocsouto/tree/main/plugins/ecossistema-regulatorio",
   "repository": "https://github.com/bcsouto/brunocsouto",

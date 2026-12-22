@@ -7,7 +7,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 SKILL = RAIZ / 'skills/assessoria-regulatoria'
-AUTOR = 'Bruno Corrêa Souto · in/bcsouto'
+AUTOR = 'Bruno Corrêa Souto · in/brunocsouto'
 
 
 def ler(caminho):

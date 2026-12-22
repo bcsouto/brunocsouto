@@ -1,5 +1,10 @@
 # Histórico
 
+## 1.4.1, 22/12/2026
+
+- Assinatura de volta a "Bruno Corrêa Souto · in/brunocsouto". Nenhuma mudança na consulta, no baralho nem no selo.
+- `tiragem.py`: só a versão no cabeçalho, para acompanhar o manifesto; hash atualizado no `SKILL.md`.
+
 ## 1.4.0, 21/12/2026
 
 Prompt da prancha alinhado ao MidasFlow v6.0 (base verificada em 08/12/2026); nenhuma mudança na consulta, no baralho nem no selo.

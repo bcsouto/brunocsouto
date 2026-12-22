@@ -64,7 +64,7 @@ O script `scripts/tiragem.py` faz o embaralhamento criptográfico, grava o regis
 ```bash
 umask 077
 W=$(mktemp -d "${TMPDIR:-/tmp}/coiote-mistico.XXXXXX") || exit 1
-H=447bed8628f0bc00ee9311c3eb2820c96a1b27acd6d47fbba7d557cc2cc4b89f
+H=a4132a7796b311a07cb540ed2792582cdecaee658e777d2f5f8808ee2e1609b8
 confere() { [ -f "$f" ] && python3 -I -c 'import hashlib, sys; sys.exit(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() != sys.argv[2])' "$f" "$H"; }
 D="${CLAUDE_SKILL_DIR}"
 S=""
@@ -166,6 +166,6 @@ Logo depois do bloco, inclua:
 1. A linha de ajustes de menu: `Agente desligado · Imagem · 3:2 · Nano Banana 3 · 2k · raciocínio Alto · x2`. Ela abre com o Agente desligado porque, ligado, ele escolhe o modelo sozinho; o nível Alto é critério do MidasFlow para peça com texto na imagem. Se a prancha tiver cartas de 2 a 10, acrescente uma linha de conferência, porque o gerador costuma errar a contagem de objetos repetidos: `Conferir nas duas imagens: <carta>, <N> <objetos> (<distribuição de elementos, se houver>)`, uma carta após a outra, e oriente a escolher a imagem que acertar.
 2. Uma tabela de resumo curta: as três cartas da esquerda para a direita e as referências usadas.
 3. O **Leque do Diretor**: três variações rotuladas, cada uma em uma linha, alterando só o tratamento da prancha. **A.** Fiel: litografia clássica, como no bloco. **B.** Grimório: moldura mais ornamentada, folha de ouro e luz de vela vinda da esquerda. **C.** Ousada: leitura cinematográfica, com feixe de luz volumétrica vindo do alto sobre as cartas, sem alterar as faces.
-4. O rodapé: *Compilado por MidasFlow · sistema por Bruno Corrêa Souto · in/bcsouto*
+4. O rodapé: *Compilado por MidasFlow · sistema por Bruno Corrêa Souto · in/brunocsouto*
 
 Quando o viajante pedir outra consulta, acolha as novas perguntas e recomece.

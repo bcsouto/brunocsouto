@@ -1,6 +1,6 @@
-# Ecossistema Regulatório em Ciências da Vida 1.3.0
+# Ecossistema Regulatório em Ciências da Vida 1.3.1
 
-Autor: Bruno Corrêa Souto · in/bcsouto
+Autor: Bruno Corrêa Souto · in/brunocsouto
 
 Assessoria técnico-regulatória para medicamentos, dispositivos médicos e inteligência artificial no Brasil, na União Europeia e nos Estados Unidos. Funciona no Claude (chat e Cowork) e no Claude Code.
 

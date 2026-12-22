@@ -46,4 +46,4 @@ A pasta `evals/` traz 5 cenários para a avaliação de plugins do Claude Code: 
 
 O plugin usa duas licenças. O código do script `scripts/tiragem.py` está sob a licença MIT. Todo o restante (catálogo das 78 cartas, instruções da skill, persona, roteiro da consulta, README e ícone) está sob a Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0): pode ser copiado e redistribuído sem alterações, com crédito ao autor e sem fins comerciais. Versões modificadas e uso comercial dependem de autorização prévia e por escrito. Veja o arquivo `LICENSE` e a pasta `LICENSES`.
 
-Bruno Corrêa Souto · in/bcsouto
+Bruno Corrêa Souto · in/brunocsouto

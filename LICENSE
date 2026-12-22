@@ -1,5 +1,5 @@
 Coiote Místico
-Copyright (c) 2026 Bruno Corrêa Souto · in/bcsouto
+Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
 
 Este plugin usa duas licenças, conforme a parte:
 
@@ -28,7 +28,7 @@ SPDX-License-Identifier: MIT AND CC-BY-NC-ND-4.0
 --------------------------------------------------------------------
 
 PharmaAI Governance
-Copyright (c) 2026 Bruno Corrêa Souto · in/bcsouto
+Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
 
 1. Código: plugins/pharmaai-governance/skills/auditar-evidencias/scripts/validate_dossier.py,
    plugins/pharmaai-governance/skills/auditar-evidencias/schemas/*.schema.json
@@ -46,7 +46,7 @@ SPDX-License-Identifier: MIT AND CC-BY-NC-ND-4.0
 --------------------------------------------------------------------
 
 Ecossistema Regulatório em Ciências da Vida
-Copyright (c) 2026 Bruno Corrêa Souto · in/bcsouto
+Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
 
 1. Código: plugins/ecossistema-regulatorio/tests/
    Licença MIT. Texto integral em LICENSES/MIT.txt.
@@ -61,7 +61,7 @@ SPDX-License-Identifier: MIT AND CC-BY-NC-ND-4.0
 --------------------------------------------------------------------
 
 Ferramentas do repositório
-Copyright (c) 2026 Bruno Corrêa Souto · in/bcsouto
+Copyright (c) 2026 Bruno Corrêa Souto · in/brunocsouto
 
 tools/ e .github/workflows/ estão sob a licença MIT.
 SECURITY.md e README.md estão sob a CC BY-NC-ND 4.0.

@@ -47,8 +47,8 @@ class Integridade(unittest.TestCase):
 
     def test_assinatura(self):
         autor = json.loads((RAIZ / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["author"]
-        self.assertEqual(autor["name"], "Bruno Corrêa Souto · in/bcsouto")
-        self.assertIn("sistema por Bruno Corrêa Souto · in/bcsouto*", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertEqual(autor["name"], "Bruno Corrêa Souto · in/brunocsouto")
+        self.assertIn("sistema por Bruno Corrêa Souto · in/brunocsouto*", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_arquivos_com_hash_em_lf(self):
         for arquivo in (SCRIPT, SKILL / "references/catalogo.json"):
